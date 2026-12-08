@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/dsaApp/product";
+const API_URL = "/dsaApp/product";
 
 let usuario = sessionStorage.getItem("nif");
 let nombreUsuario = sessionStorage.getItem("usuario");
@@ -8,7 +8,7 @@ let nombresProductos = {};
 
 //cargar las monedas
 async function cargarUsuario() {
-    const response = await fetch("http://localhost:8080/dsaApp/user/" + usuario);
+    const response = await fetch("/dsaApp/user/" + usuario);
     if (response.ok) {
         const datos = await response.json();
         monedas = datos.dinero;
@@ -77,7 +77,7 @@ async function comprar(idProducto, price,name) {
     };
 
     console.log(pedido);
-    const response = await fetch("http://localhost:8080/dsaApp/user/order", {
+    const response = await fetch("/dsaApp/user/order", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

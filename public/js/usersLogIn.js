@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/dsaApp/user";
+const API_URL = "/dsaApp/user";
 const LOGIN_PATH = "/login";
 
 async function login() {
