@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/dsaApp/product";
+const API_URL = "/dsaApp/product";
 
 let usuario = sessionStorage.getItem("nif");
 let nombreUsuario = sessionStorage.getItem("usuario");
@@ -8,13 +8,13 @@ let nombresProductos = {};
 
 //cargar las monedas
 async function cargarUsuario() {
-    const response = await fetch("http://localhost:8080/dsaApp/user/" + usuario);
+    const response = await fetch("/dsaApp/user/" + usuario);
     if (response.ok) {
         const datos = await response.json();
         monedas = datos.dinero;
         document.getElementById("monedas").textContent = monedas;
         inventario = datos.inventario || {};
-
+-
         mostrarInventario();
     }
 }
@@ -58,7 +58,7 @@ async function fetchProducts(path, containerId) {
 
     } catch (error) {
         console.error("Error al cargar products:", error);
-        container.innerHTML = `<p style="color: red; text-align: center;">No se pudo conectar con la API en ${API_URL}</p>`;
+        container.innerHTML = `<p style="color: #ffffff; text-align: center;">No se pudo conectar con la API en ${API_URL}</p>`;
     }
 }
 
@@ -77,7 +77,7 @@ async function comprar(idProducto, price,name) {
     };
 
     console.log(pedido);
-    const response = await fetch("http://localhost:8080/dsaApp/user/order", {
+    const response = await fetch("/dsaApp/user/order", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

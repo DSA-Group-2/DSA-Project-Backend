@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/dsaApp/tracks";
+const API_URL = "/dsaApp/tracks";
 
 async function fetchTracks() {
     const container = document.getElementById('tracks');
