@@ -10,6 +10,7 @@ import edu.upc.dsa.domain.repository.Products.ProductManagerImpl;
 import edu.upc.dsa.exceptions.EmptyQueueException;
 import edu.upc.dsa.exceptions.UserNotFoundException;
 import edu.upc.dsa.util.RandomUtils;
+import edu.upc.dsa.util.UserDAO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -19,8 +20,10 @@ import javax.ws.rs.*;
 import javax.ws.rs.core.GenericEntity;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
+
 
 @Api(value = "/user", description = "Endpoint to User Service")
 @Path("/user")
@@ -45,28 +48,20 @@ public class UserService {
     @Path("/login")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response login(Credentials credentials) {
-
-        if (credentials == null) {
+    public Response login(Credentials cr) {
+        if (cr == null || cr.getUsername() == null || cr.getPassword() == null)
             return Response.status(400).build();
+        try {
+            User u = UserDAO.find(cr.getUsername(), cr.getPassword());
+            if (u == null) return Response.status(401).build();
+            cargar(u.getUsername());
+            HashMap<String, String> datos = new HashMap<>();
+            datos.put("username", u.getUsername());
+            return Response.status(200).entity(datos).build();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
         }
-
-        for (User user : this.pm.findAllUsers().values()) {
-
-            if (user.getName().equals(credentials.getName())
-                    && user.getPassword() != null
-                    && user.getPassword().equals(credentials.getPassword())) {
-
-                HashMap<String, String> datos = new HashMap<>();
-
-                datos.put("nif", user.getNif());
-                datos.put("name", user.getName());
-
-                return Response.status(200).entity(datos).build();
-            }
-        }
-
-        return Response.status(401).build();
     }
 
     //REGISTER
@@ -74,13 +69,17 @@ public class UserService {
     @Path("/register")
     @Consumes(MediaType.APPLICATION_JSON)
     public Response addUser(User user) {
-        if (this.pm.getUser(user.getNif()) != null) // ya existe ese nif, por tanto ya existe el usuario
-        {
-            return Response.status(409).build();
+        if (user == null || user.getUsername() == null || user.getEmail() == null || user.getPassword() == null)
+            return Response.status(400).build();
+        try {
+            UserDAO.insert(user);                  // guarda en MariaDB
+            return Response.status(201).build();   // creado
+        } catch (java.sql.SQLIntegrityConstraintViolationException e) {
+            return Response.status(409).build();   // username repetido (UNIQUE)
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
         }
-        this.pm.addUser(user.getNif(), user.getName(), user.getSurname(),
-                user.getMail(), user.getPassword(), user.getDinero());
-        return Response.status(201).build();
     }
 
     @GET
@@ -106,12 +105,17 @@ public class UserService {
             @ApiResponse(code = 201, message = "Successful", response = Product.class),
             @ApiResponse(code = 404, message = "Producto not found")
     })
-    @Path("/{nif}")
+    @Path("/{username}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getUser(@PathParam("nif") String nif) {
-        User t = this.pm.getUser(nif);
-        if (t == null) return Response.status(404).build();
-        else  return Response.status(201).entity(t).build();
+    public Response getUser(@PathParam("username") String username) {
+        try {
+            User u = cargar(username);
+            if (u == null) return Response.status(404).build(); // no existe
+            return Response.status(201).entity(u).build();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
+        }
     }
 
 
@@ -165,34 +169,6 @@ public class UserService {
 
         return Response.status(201).build();
     }
-
-
-
-    @POST
-    @ApiOperation(value = "create a new User", notes = "Crear nuevo usuario")
-    @ApiResponses(value = {
-            @ApiResponse(code = 201, message = "Successful", response=Product.class),
-            @ApiResponse(code = 500, message = "Validation Error")
-
-    })
-
-    @Path("/")
-    @Consumes(MediaType.APPLICATION_JSON)
-    public Response newUser(User user) {
-
-        //if (product.getId()==null || product.getName()==null || product.getPrice()==0.0)
-
-        if (user.getName()==null || user.getPassword()== null)
-
-        {
-            return Response.status(500).entity(user).build();
-        }
-
-
-        this.pm.addUser(user.getNif(), user.getName(), user.getSurname(), user.getMail(), user.getPassword(), user.getDinero());
-        return Response.status(201).entity(user).build();
-    }
-
 
     @POST
     @ApiOperation(value = "make an order", notes = "Un usuario identificado realiza un pedido")
@@ -268,6 +244,16 @@ public class UserService {
         } catch (UserNotFoundException e) {
             return Response.status(404).entity(e.getMessage()).build();
         }
+    }
+
+    //cargar usuario desde memoria, sino lo busca en la base de datos mariaDB.
+    private User cargar(String username) throws SQLException {
+        User u = this.pm.getUser(username);
+        if (u == null) {
+            u = UserDAO.find(username, null);
+            if (u != null) this.pm.addUser(u.getUsername(), u.getEmail(), null, u.getDinero());
+        }
+        return u;
     }
 
 

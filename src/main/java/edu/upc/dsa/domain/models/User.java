@@ -1,77 +1,48 @@
 package edu.upc.dsa.domain.models;
 
-
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.HashMap;
 
 public class User {
 
-    private String nif;
-    private String name;
-    private String surname;
-    private String mail;
-    private List<Order> ordersUser;
+    private String username;
+    private String email;
     private String password;
     private double dinero;
+    private List<Order> ordersUser = new LinkedList<>();
     private HashMap<String, Integer> inventario = new HashMap<>();
 
-    public User(String nif, String name, String surname, String mail, String password, double dinero)
-    {
-        this.nif = nif;
-        this.name = name;
-        this.surname = surname;
-        this.mail = mail;
-        this.ordersUser = new LinkedList<>();
+    public User() {}
+
+    public User(String username, String email, String password, double dinero) {
+        this.username = username;
+        this.email = email;
         this.password = password;
         this.dinero = dinero;
     }
 
-    public User(){};
+    public String getUsername() { return username; }
+    public String getEmail() { return email; }
+    public String getPassword() { return password; }
+    public double getDinero() { return dinero; }
+    public HashMap<String, Integer> getInventario() { return inventario; }
+    public List<Order> getUserOrders() { return ordersUser; }
 
-    public String getNif()
-    {
-        return nif;
-    }
-    public String  getName() {return name;}
-    public String getSurname() {return surname;}
-    public String getMail() {return mail;}
-    public String getPassword() {return password;}
-    public double getDinero() {return dinero;}
-    public void setDinero(double dinero) {this.dinero = dinero;}
-    public HashMap<String, Integer> getInventario() {return inventario;}
+    public void setUsername(String username) { this.username = username; }
+    public void setEmail(String email) { this.email = email; }
+    public void setPassword(String password) { this.password = password; }
+    public void setDinero(double dinero) { this.dinero = dinero; }
 
     public void addProductoInventario(String idProducto, int cantidad) {
-
-        if (inventario.containsKey(idProducto)) {
-            inventario.put(idProducto, inventario.get(idProducto) + cantidad);
-        } else {
-            inventario.put(idProducto, cantidad);
-        }
+        inventario.merge(idProducto, cantidad, Integer::sum);
     }
 
-
-    public List<Order> getUserOrders()
-    {
-        return this.ordersUser;
-    }
-
-    public int numOrders()
-    {
-        return ordersUser.size();
-    }
-
-    public void addOrder(Order order)
-    {
-        ordersUser.add(order);
-    }
-
+    public int numOrders() { return ordersUser.size(); }
+    public void addOrder(Order order) { ordersUser.add(order); }
 
     @Override
-    public String toString()
-    {
-        return "User[nif=" + nif + ", name=" + name + ", surname=" + surname + ", mail=" + mail + ", pedidos=" + ordersUser.size() + "]";
+    public String toString() {
+        return "User[username=" + username + ", email=" + email + "]";
     }
-
-
 }

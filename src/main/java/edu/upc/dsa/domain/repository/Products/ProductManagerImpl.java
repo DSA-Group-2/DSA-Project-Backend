@@ -44,7 +44,7 @@ public class ProductManagerImpl implements ProductManager {
     @Override
     public boolean checkLogin(String name, String password) {
         for (User u : this.users.values()) {
-            if (u.getName().equals(name) && u.getPassword().equals(password)) {
+            if (u.getUsername().equals(name) && password != null && password.equals(u.getPassword())) {
                 return true;
             }
         }
@@ -219,10 +219,8 @@ public class ProductManagerImpl implements ProductManager {
     }
 
     @Override
-    public void addUser(String nif, String name, String surname, String mail, String password, double dinero)
-    {
-        users.put(nif, new User(nif, name, surname, mail, password, dinero));
-
+    public void addUser(String username, String email, String password, double dinero) {
+        users.put(username, new User(username, email, password, dinero)); // clave = username
     }
 
     @Override

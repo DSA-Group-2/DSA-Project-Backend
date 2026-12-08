@@ -7,7 +7,7 @@ USE dsaDB;
 -- =========================
 CREATE TABLE jugadores (
     id_jugador INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(50) NOT NULL,
     password VARCHAR(50) NOT NULL,
     dinero INT DEFAULT 0
