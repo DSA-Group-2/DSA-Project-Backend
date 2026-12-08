@@ -2,6 +2,10 @@ const API_URL = "/dsaApp/product";
 
 let usuario = sessionStorage.getItem("nif");
 let nombreUsuario = sessionStorage.getItem("usuario");
+if(!usuario)
+{
+    window.location.href="index2.html";
+}
 let monedas = 0;
 let inventario = {};
 let nombresProductos = {};
@@ -14,14 +18,16 @@ async function cargarUsuario() {
         monedas = datos.dinero;
         document.getElementById("monedas").textContent = monedas;
         inventario = datos.inventario || {};
--
         mostrarInventario();
     }
 }
 
 document.getElementById("usuario").textContent = nombreUsuario;
 document.getElementById("monedas").textContent = monedas;
-cargarUsuario();
+if (usuario)
+{
+    cargarUsuario();
+}
 
 
 async function fetchProducts(path, containerId) {
@@ -62,8 +68,10 @@ async function fetchProducts(path, containerId) {
     }
 }
 
-fetchProducts("/", "products");
-
+if (usuario)
+{
+    fetchProducts("/", "products");
+}
 async function comprar(idProducto, price,name) {
     if (monedas < price) {
         alert("No tienes suficientes monedas");
