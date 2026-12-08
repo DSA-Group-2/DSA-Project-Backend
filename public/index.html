@@ -5,7 +5,18 @@
 
     <link rel="stylesheet" href="css/styles.css">
 
-    <script src="js/products.js" defer></script>
+    <script>
+        if(!sessionStorage.getItem("nif")) {
+            window.location.replace("index2.html");
+        }
+        else
+        {
+            const script = document.createElement("script");
+            script.src = "js/products.js";
+            script.defer = true;
+            document.head.appendChild(script);
+        }
+    </script>
 </head>
 <body>
 <header>
