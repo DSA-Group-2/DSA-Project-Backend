@@ -3,13 +3,13 @@ const API_URL = "/dsaApp/user";
 const LOGIN_PATH = "/login";
 
 async function login() {
-    const name = document.getElementById("username").value.trim();
+    const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
     const errormessage = document.getElementById("loginError");
 
     errormessage.textContent = "";
 
-    if (!name || !password)
+    if (!username || !password)
     {
         errormessage.textContent = "Rellena usuario y contraseña";
         return;
@@ -19,15 +19,15 @@ async function login() {
         const response = await fetch(API_URL + LOGIN_PATH, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, password })
+            body: JSON.stringify({ username, password })
         });
 
         if (response.ok)
         {
             const datos = await response.json();
 
-            sessionStorage.setItem("nif", datos.nif);
-            sessionStorage.setItem("usuario", datos.name);
+            sessionStorage.setItem("nif", datos.username);
+            sessionStorage.setItem("usuario", datos.username);
 
             mostrarMenu();
         }
@@ -107,7 +107,7 @@ async function fetchUsers(path, containerId) {
 
             const nombre = document.createElement("p");
 
-            nombre.textContent = user.name || "Usuario";
+            nombre.textContent = user.username || "Usuario";
 
             card.appendChild(nombre);
 

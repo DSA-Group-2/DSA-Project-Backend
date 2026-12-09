@@ -2,15 +2,13 @@ const API_URL = "/dsaApp/user";
 const REGISTER_PATH = "/register";
 
 async function register() {
-    const name = document.getElementById("name").value.trim();
-    const nif = name;
-    const surname = "";
-    const mail = document.getElementById("mail").value.trim();
+    const username = document.getElementById("name").value.trim();
+    const email = document.getElementById("mail").value.trim();
     const password = document.getElementById("pass").value;
     const errM = document.getElementById("registerError");
     errM.textContent = "";
 
-    if (!name || !mail || !password)
+    if (!username || !email || !password)
     {
         errM.textContent = "Rellena todos los campos, por favor";
         return;
@@ -21,12 +19,16 @@ async function register() {
         const response = await fetch(API_URL + REGISTER_PATH, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nif, name, surname, mail, password})
+            body: JSON.stringify({ username, email, password })
         });
 
         if (response.ok)
         {
             window.location.href = "index2.html";
+        }
+        else if (response.status === 409)
+        {
+            errM.textContent = "Ese usuario ya existe";
         }
 
         else
