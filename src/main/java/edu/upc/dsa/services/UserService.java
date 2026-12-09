@@ -91,12 +91,14 @@ public class UserService {
     @Produces(MediaType.APPLICATION_JSON)
 
     public Response getProducts() {
-
-        HashMap<String, User> users = this.pm.findAllUsers();
-
-        GenericEntity<HashMap<String, User>> entity = new GenericEntity<HashMap<String, User>>(users) {};
-        return Response.status(201).entity(entity).build()  ;
-
+        try {
+            HashMap<String, User> users = UserDAO.todos();   // antes: this.pm.findAllUsers() (solo memoria)
+            GenericEntity<HashMap<String, User>> entity = new GenericEntity<HashMap<String, User>>(users) {};
+            return Response.status(201).entity(entity).build();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
+        }
     }
 
     @GET

@@ -73,4 +73,16 @@ public class UserDAO {
             }
         }
     }
+    public static HashMap<String, User> todos() throws SQLException {
+        HashMap<String, User> res = new HashMap<>();
+        try (Connection c = DBUtils.getConnection();
+             PreparedStatement s = c.prepareStatement("SELECT username FROM jugadores ORDER BY username"); // solo el nombre
+             ResultSet r = s.executeQuery()) {
+            while (r.next()) {                                   // una fila por jugador
+                String u = r.getString("username");
+                res.put(u, new User(u, null, null, 0));          // sin email ni contraseña
+            }
+        }
+        return res;
+    }
 }
