@@ -2,15 +2,15 @@ const API_URL = "/dsaApp/user";
 const REGISTER_PATH = "/register";
 
 async function register() {
-    const nif = document.getElementById("nif").value.trim();
     const name = document.getElementById("name").value.trim();
-    const surname = document.getElementById("surname").value.trim();
+    const nif = name;
+    const surname = "";
     const mail = document.getElementById("mail").value.trim();
     const password = document.getElementById("pass").value;
     const errM = document.getElementById("registerError");
     errM.textContent = "";
 
-    if (!nif || !name || !surname || !mail || !password)
+    if (!name || !mail || !password)
     {
         errM.textContent = "Rellena todos los campos, por favor";
         return;

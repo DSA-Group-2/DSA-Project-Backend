@@ -6,7 +6,6 @@ async function login() {
     const password = document.getElementById("password").value;
     const errormessage = document.getElementById("loginError");
     errormessage.textContent = "";
-    document.getElementById("registerHint").style.display = "none";
 
     if (!name || !password)
     {
