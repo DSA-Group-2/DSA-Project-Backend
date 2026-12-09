@@ -192,7 +192,13 @@ public class UserService {
                 return Response.status(500).build();
         }
 
-        User user = this.pm.getUser(order.getDni());
+        User user;
+        try {
+            user = cargar(order.getDni());   // en memoria o, si no, de MariaDB
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
+        }
 
         if (user == null)
             return Response.status(404).build();
@@ -214,13 +220,16 @@ public class UserService {
             return Response.status(409).build();
         }
 
-        user.setDinero(user.getDinero() - precioTotal);
-
+        double nuevoDinero = user.getDinero() - precioTotal;
+        try {
+            UserDAO.guardarCompra(user.getUsername(), nuevoDinero, order.getProductList());
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
+        }
+        user.setDinero(nuevoDinero);
         for (String idProducto : order.getProductList().keySet()) {
-
-            int cantidad = order.getProductList().get(idProducto);
-
-            user.addProductoInventario(idProducto, cantidad);
+            user.addProductoInventario(idProducto, order.getProductList().get(idProducto));
         }
 
         this.pm.addOrder(order);
@@ -251,7 +260,11 @@ public class UserService {
         User u = this.pm.getUser(username);
         if (u == null) {
             u = UserDAO.find(username, null);
-            if (u != null) this.pm.addUser(u.getUsername(), u.getEmail(), null, u.getDinero());
+            if (u != null) {
+                this.pm.addUser(u.getUsername(), u.getEmail(), null, u.getDinero());
+                u = this.pm.getUser(username);
+                u.getInventario().putAll(UserDAO.inventario(username));
+            }
         }
         return u;
     }

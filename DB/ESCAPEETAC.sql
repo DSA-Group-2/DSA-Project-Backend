@@ -13,6 +13,14 @@ CREATE TABLE jugadores (
     dinero INT DEFAULT 0
 ) AUTO_INCREMENT=1000;
 
+CREATE TABLE inventario (
+    id_jugador INT NOT NULL,
+    id_producto VARCHAR(20) NOT NULL,
+    cantidad INT NOT NULL,
+    PRIMARY KEY (id_jugador, id_producto),
+    FOREIGN KEY (id_jugador) REFERENCES jugadores(id_jugador) ON DELETE CASCADE
+);
+
 -- =========================
 -- TABLA DE PARTIDAS
 -- =========================
