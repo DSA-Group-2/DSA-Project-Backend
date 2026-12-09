@@ -1,76 +1,133 @@
+
 <!DOCTYPE html>
-<html lang="es"> <head>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Mínimo DSA</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EETAC - Tienda</title>
 
     <link rel="stylesheet" href="css/styles.css">
 
     <script>
-        if(!sessionStorage.getItem("nif")) {
+        if (!sessionStorage.getItem("nif"))
+        {
             window.location.replace("index2.html");
         }
-        else
-        {
-            const script = document.createElement("script");
-            script.src = "js/products.js";
-            script.defer = true;
-            document.head.appendChild(script);
-        }
     </script>
+
+    <script src="js/products.js" defer></script>
+
 </head>
-<body>
+
+<body class="shop">
+
 <header>
-    <h1>EETAC: The Last Exam</h1>
+    <h1>TIENDA</h1>
+    <p class="subtitle">EETAC - THE LAST EXAM</p>
 </header>
 
 <main>
+    <a href="index2.html" class="button-link">
+        ← VOLVER AL MENÚ
+    </a>
+
     <section class="intro">
+
         <figure>
-            <p align="center"><img src="img/portadajuego.jpg" alt="Foto Portada Juego" width="500"></p>
+            <img src="img/portadajuego.jpg"
+                 alt="EETAC The Last Exam">
         </figure>
+
     </section>
 
-    <hr>
+    <!-- Informacion del jugador -->
 
-    <h2>Jugador</h2>
+    <section class="player-panel">
 
-    <p>Usuario: <span id="usuario"></span></p>
+        <div>
+            <h2>SUPERVIVIENTE</h2>
 
-    <p>Monedas: <span id="monedas"></span></p>
+            <p>
+                Usuario:
+                <span id="usuario"></span>
+            </p>
+        </div>
 
-    <h2>Inventario</h2>
+        <div class="coins">
 
-    <ul id="inventario"></ul>
+            <p>MONEDAS</p>
 
-    <hr>
+            <span id="monedas">0</span>
+
+        </div>
+
+    </section>
+
+    <!-- Inventario -->
+
+    <section class="inventory-panel">
+
+        <h2>INVENTARIO</h2>
+
+        <ul id="inventario"></ul>
+
+    </section>
+
+    <!-- Productos disponibles -->
 
     <section class="content">
-        <h2>Lista de Productos</h2>
+
+        <h2 class="shop-title">
+            OBJETOS DISPONIBLES
+        </h2>
+
         <div id="products">
-            <p>Cargando productos...</p> </div>
+
+            <p>Cargando productos...</p>
+
+        </div>
+
     </section>
 
-    <hr>
+    <!-- Productos ordenados por precio -->
 
-    <section class="content">
-        <h2>Productos por precio (ascendente)</h2>
-        <div id="byPrice"><p>Cargando productos...</p></div>
+    <section class="content" hidden>
+
+        <h2 class="shop-title">
+            PRODUCTOS POR PRECIO
+        </h2>
+
+        <div id="byPrice">
+
+            <p>Cargando productos...</p>
+
+        </div>
+
     </section>
 
-    <hr>
+    <!-- Productos ordenados por ventas -->
 
-    <section class="content">
-        <h2>Productos por ventas (descendente)</h2>
-        <div id="bySales"><p>Cargando productos...</p></div>
+    <section class="content" hidden>
+
+        <h2 class="shop-title">
+            PRODUCTOS POR VENTAS
+        </h2>
+
+        <div id="bySales">
+
+            <p>Cargando productos...</p>
+
+        </div>
+
     </section>
-
-
-
 
 </main>
 
 <footer>
     <p>&copy; 2026 - Projecte DSA</p>
 </footer>
+
 </body>
 </html>
