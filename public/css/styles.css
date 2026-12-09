@@ -1,103 +1,562 @@
-/* Contenedor principal */
-#tracks,#products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-    padding: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
+
+/* EETAC - THE LAST EXAM */
+
+* {
+    box-sizing: border-box;
 }
 
-/* La Card Real */
-.track-card {
-    background: #ffffff;
-    border-radius: 16px; /* Bordes más circulares */
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Sombra muy suave y difuminada */
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    border: 1px solid #eee;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #111915;
+    color: #E1E6DA;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
-.label {                   /* la palabra "Precio" / "Ventas" */
-    display: inline-block;
-    min-width: 70px;
-    font-size: 0.75rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #3498db;
+/* Fondos */
+
+body.login {
+    background-image:
+            linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.85)),
+            url("../img/portadajuego.jpg");
 }
 
-/* Efecto al pasar el ratón: se eleva y resalta el borde */
-.track-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
-    border-color: #3498db;
+body.register, body.shop {
+    background-image:
+            linear-gradient(rgba(0,0,0,0.60), rgba(0,0,0,0.85)),
+            url("../img/eetac_pasillo.jpg");
 }
 
-/* Decoración: Un pequeño círculo de color de fondo */
-.track-card::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    font-size: 5rem;
-    opacity: 0.05;
-    transform: rotate(20deg);
-}
+/* Cabecera */
 
-/* Título de la canción */
-.track-card h3 {
-    margin: 0;
-    font-size: 1.4rem;
-    color: #1a1a1a;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-/* Nombre del artista */
-.track-card p {
-    margin: 12px 0;
-    font-size: 1rem;
-    color: #666;
-    display: flex;
-    align-items: center;
-}
-
-.track-card p::before {
-    content: "";
-    margin-right: 8px;
-    font-size: 0.9rem;
-}
-
-/* El ID en una "etiqueta" al final */
-.track-card small {
-    margin-top: auto;
-    background: #f0f2f5;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    color: #888;
-    align-self: flex-start; /* No ocupa todo el ancho */
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+header {
+    text-align: center;
+    padding: 45px 20px 10px;
 }
 
 h1 {
-    color: #007bff;
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 20px;
+    color: #E1E6DA;
+    font-size: 55px;
+    letter-spacing: 8px;
+    margin: 0;
+    font-weight: bold;
+    text-shadow: 0 4px 15px black;
+}
+
+.subtitle {
+    color: #A0B4A0;
+    font-size: 18px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+h2 {
+    color: #E1E6DA;
+    font-size: 22px;
+    letter-spacing: 1px;
 }
 
 p {
-    font-size: 1.2rem;
+    color: #D0DBD0;
+    font-size: 16px;
     line-height: 1.6;
-    color: #333;
+}
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 20px auto;
+    flex: 1;
+}
+
+/* Login y registro */
+
+#loginBox, #registerBox {
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 35px;
+    background-color: rgba(15,22,18,0.88);
+    border: 1px solid #53685A;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+#loginBox h2, #registerBox h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    height: 55px;
+    padding: 12px;
+    margin-bottom: 18px;
+    background-color: rgba(34,45,41,0.8);
+    border: 1px solid #53685A;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #BFC8C1;
+}
+
+input:focus {
+    outline: none;
+    border-color: #A0B4A0;
+    box-shadow: 0 0 8px rgba(160,180,160,0.3);
+}
+
+/* Botones */
+
+button, .button-link {
+    background-color: #34483F;
+    color: white;
+    border: 1px solid #829785;
+    border-radius: 10px;
+    padding: 15px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover, .button-link:hover {
+    background-color: #53685A;
+    box-shadow: 0 0 12px rgba(160,180,160,0.3);
+    color: white;
+    text-decoration: none;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 2px solid #E4C67A;
+    outline-offset: 3px;
+}
+
+.button-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#loginBtn, #registerBtn, #goRegisterBtn {
+    width: 100%;
+    min-height: 55px;
+}
+
+#registerHint, .login-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+a {
+    color: #A0B4A0;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+#loginError, #registerError {
+    color: #FF8585 !important;
+    font-size: 14px;
+    text-align: center;
+}
+
+#loginError:empty, #registerError:empty {
+    display: none;
+}
+
+/* Menu principal */
+
+#app, #playersBox {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: rgba(15,22,18,0.9);
+    border: 1px solid #53685A;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
+.menu-description {
+    text-align: center;
+    color: #A0B4A0;
+    margin-bottom: 30px;
+}
+
+#nombreJugador {
+    color: #E4C67A;
+    text-transform: uppercase;
+}
+
+/* Boton principal tienda */
+
+.menu-tienda {
+    display: block;
+    padding: 35px;
+    margin-bottom: 20px;
+    background-image:
+            linear-gradient(
+                    rgba(34,45,41,0.75),
+                    rgba(15,22,18,0.95)
+            ),
+            url("../img/eetac_pasillo.jpg");
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #829785;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu-tienda h2 {
+    color: #E4C67A;
+    font-size: 36px;
+    letter-spacing: 4px;
+    margin-top: 0;
+}
+
+.menu-tienda p {
+    color: #E1E6DA;
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.menu-tienda span {
+    display: block;
+    text-align: right;
+    color: #E4C67A;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.menu-tienda:hover {
+    border-color: #E4C67A;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(228,198,122,0.2);
+}
+
+/* Boton supervivientes */
+
+.menu-option {
+    display: block;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 20px;
+    text-align: left;
+    background-color: #222D29;
+    font-size: 18px;
+}
+
+.menu-option span {
+    display: block;
+    margin-top: 8px;
+    color: #A0B4A0;
+    font-size: 13px;
+    font-weight: normal;
+    text-transform: none;
+}
+
+/* Cerrar sesion */
+
+.logout {
+    width: 100%;
+    background-color: transparent;
+    color: #A0B4A0;
+    border: 1px solid #53685A;
+}
+
+.logout:hover {
+    background-color: #422D2D;
+    color: white;
+    border-color: #AC6868;
+}
+
+#backBtn {
+    margin-bottom: 20px;
+}
+
+/* Informacion del jugador */
+
+.player-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+    background-color: rgba(34,45,41,0.95);
+    border: 1px solid #53685A;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.player-panel h2 {
+    margin-top: 0;
+}
+
+.player-panel p {
+    margin: 5px 0;
+}
+
+#usuario {
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.coins {
+    text-align: center;
+    padding: 15px 30px;
+    background-color: #17211C;
+    border: 1px solid #53685A;
+    border-radius: 10px;
+}
+
+#monedas {
+    color: #E4C67A;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Inventario */
+
+.inventory-panel {
+    padding: 20px 25px;
+    background-color: rgba(34,45,41,0.9);
+    border: 1px solid #53685A;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.inventory-panel h2 {
+    margin-top: 0;
+}
+
+#inventario {
+    padding-left: 20px;
+    min-height: 25px;
+}
+
+#inventario li {
+    padding: 5px;
+    color: #D0DBD0;
+}
+
+#inventario:empty::after {
+    content: "Inventario vacio";
+    color: #A0B4A0;
+}
+
+/* Productos de la tienda */
+
+.shop-title {
+    text-align: center;
+    margin: 35px 0 25px;
+    letter-spacing: 3px;
+}
+
+#products, #byPrice, #bySales {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.track-card {
+    background-color: rgba(34,45,41,0.95);
+    border: 1px solid #53685A;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.track-card:hover {
+    border-color: #A0B4A0;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.track-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin: 10px 0 20px;
+    order: -1;
+}
+
+.track-card p {
+    color: white;
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.track-card p:nth-of-type(2) {
+    color: #E4C67A;
+    font-weight: bold;
+}
+
+.label {
+    display: inline-block;
+    min-width: 65px;
+    color: #A0B4A0;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.track-card small {
+    color: #A0B4A0;
+    background-color: #17211C;
+    border-radius: 10px;
+    padding: 5px 12px;
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: 11px;
+}
+
+.track-card button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Lista de supervivientes */
+
+#users {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+#users .track-card {
+    padding: 15px;
+    text-align: center;
+}
+
+#users .track-card p {
+    color: #E1E6DA;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#users .track-card:hover {
+    transform: none;
+}
+
+/* Portada */
+
+.intro {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.intro figure {
+    margin: 0;
+}
+
+.intro img {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #53685A;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #53685A;
+    margin: 25px 0;
+}
+
+/* Pie de pagina */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #34483F;
+    background-color: rgba(0,0,0,0.4);
+}
+
+footer p {
+    color: #A0B4A0;
+    font-size: 12px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Adaptacion a moviles */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 38px;
+        letter-spacing: 5px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    #loginBox, #registerBox, #app, #playersBox {
+        padding: 22px;
+    }
+
+    .menu-tienda {
+        padding: 22px;
+    }
+
+    .menu-tienda h2 {
+        font-size: 28px;
+    }
+
+    #products {
+        grid-template-columns: 1fr;
+    }
+
+    .player-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .coins {
+        width: 100%;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
 }

@@ -1,39 +1,74 @@
+
 <!DOCTYPE html>
-<html lang="es"> <head>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Mínimo DSA</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EETAC - Registro</title>
 
     <link rel="stylesheet" href="css/styles.css">
 
     <script src="js/usersRegister.js" defer></script>
-
 </head>
-<body>
+
+<body class="register">
+
 <header>
-    <h1>SIGN UP</h1>
+    <h1>EETAC</h1>
+    <p class="subtitle">THE LAST EXAM</p>
 </header>
 
 <main>
+
     <div id="registerBox">
-        <h2>REGISTRO</h2>
-        <input type="text" id="name" placeholder="Username">
-        <input type="email" id="mail" placeholder="Email">
-        <input type="password" id="pass" placeholder="Contraseña">
-        <button id="registerBtn">Registrarse</button>
-        <p id="registerError" style="color:red;"></p>
-        <p>¿Ya tienes cuenta?</p>
-        <a href="index2.html">Iniciar sesión</a>
+
+        <h2>NEW SURVIVOR</h2>
+
+        <input type="text"
+               id="name"
+               placeholder="Username"
+               aria-label="Username"
+               autocomplete="username">
+
+        <input type="email"
+               id="mail"
+               placeholder="Email"
+               aria-label="Email"
+               autocomplete="email">
+
+        <input type="password"
+               id="pass"
+               placeholder="Contraseña"
+               aria-label="Contraseña"
+               autocomplete="new-password">
+
+        <button id="registerBtn">REGISTER</button>
+
+        <p id="registerError"></p>
+
+        <div class="login-link">
+
+            <p>¿Ya tienes cuenta?</p>
+
+            <a href="index2.html" class="button-link">
+                INICIAR SESIÓN
+            </a>
+
+        </div>
+
     </div>
 
-    <section class="content" id="app" style="display:none;">
-
+    <section class="content" id="app"
+             style="display:none;">
     </section>
-
 
 </main>
 
 <footer>
     <p>&copy; 2026 - Projecte DSA</p>
 </footer>
+
 </body>
 </html>

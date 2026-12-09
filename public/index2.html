@@ -1,49 +1,113 @@
+
 <!DOCTYPE html>
-<html lang="es"> <head>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Mínimo DSA</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/styles.css">
+    <title>EETAC - The Last Exam</title>
 
-    <script src="js/usersLogIn.js" defer></script>
-
+    <link rel="stylesheet" href="css/styles.css?v=2">
+    <script src="js/usersLogIn.js?v=2" defer></script>
 </head>
-<body>
+
+<body class="login">
+
 <header>
-    <h1>LOG IN</h1>
+    <h1>EETAC</h1>
+    <p class="subtitle">THE LAST EXAM</p>
 </header>
 
 <main>
-    <div id="loginBox">
-        <h2>Login</h2>
-        <input type="text" id="username" placeholder="Username">
-        <input type="password" id="password" placeholder="Contraseña">
-        <button id="loginBtn">Login</button>
-        <p id="loginError" style="color:red;"></p>
 
-        <div id="registerHint" >
-            <p>¿No tienes cuenta? Regístrate aquí:</p>
-            <button id="goRegisterBtn">Registrarme</button>
+    <!-- Login -->
+
+    <div id="loginBox">
+
+        <h2>BIENVENIDO DE NUEVO</h2>
+
+        <input type="text"
+               id="username"
+               placeholder="Username">
+
+        <input type="password"
+               id="password"
+               placeholder="Contraseña">
+
+        <button id="loginBtn">LOG IN</button>
+
+        <p id="loginError"></p>
+
+        <div id="registerHint">
+
+            <p>¿No tienes cuenta?</p>
+
+            <button id="goRegisterBtn">
+                CREAR UNA CUENTA
+            </button>
+
         </div>
+
     </div>
 
+    <!-- Menu principal -->
 
-    <section class="content" id="app" style="display:none;">
+    <section id="app" style="display:none;">
 
-        <h2>Lista de Usuarios</h2>
-        <div id="users"></div>
+        <h2 class="menu-title">
+            BIENVENIDO, <span id="nombreJugador"></span>
+        </h2>
 
-        <h2>Tienda</h2>
-        <a href="index.html">Ir a la tienda</a>
+        <p class="menu-description">
+            Prepárate para sobrevivir al último examen.
+        </p>
+
+        <a href="index.html" class="menu-tienda">
+
+            <h2>TIENDA</h2>
+
+            <p>
+                Consigue objetos, equipamiento y mejoras
+                para sobrevivir.
+            </p>
+
+            <span>ACCEDER A LA TIENDA →</span>
+
+        </a>
+
+        <button id="playersBtn" class="menu-option">
+            SUPERVIVIENTES
+            <span>Ver jugadores registrados</span>
+        </button>
+
+        <button id="logoutBtn" class="logout">
+            CERRAR SESIÓN
+        </button>
 
     </section>
 
+    <!-- Lista de jugadores -->
 
+    <section id="playersBox" style="display:none;">
+
+        <button id="backBtn">← VOLVER</button>
+
+        <h2 class="menu-title">SUPERVIVIENTES</h2>
+
+        <p class="menu-description">
+            Jugadores registrados en EETAC.
+        </p>
+
+        <div id="users"></div>
+
+    </section>
 
 </main>
 
 <footer>
     <p>&copy; 2026 - Projecte DSA</p>
 </footer>
+
 </body>
 </html>
