@@ -9,7 +9,8 @@ import java.sql.SQLException;
 public class DBUtils {
 
     public static final String DB_NAME = "dsaDB";
-    public static final String DB_HOST = "10.4.120.111";
+    public static final String DB_HOST = "localhost";
+    //public static final String DB_HOST = "10.4.120.111";
     public static final String DB_USER = "userDB";
     public static final String DB_PASS = "ds4m0l4";
     public static final String DB_PORT = "3306";

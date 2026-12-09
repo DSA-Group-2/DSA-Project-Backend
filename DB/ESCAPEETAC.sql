@@ -7,11 +7,19 @@ USE dsaDB;
 -- =========================
 CREATE TABLE jugadores (
     id_jugador INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(50) NOT NULL,
     password VARCHAR(50) NOT NULL,
     dinero INT DEFAULT 0
 ) AUTO_INCREMENT=1000;
+
+CREATE TABLE inventario (
+    id_jugador INT NOT NULL,
+    id_producto VARCHAR(20) NOT NULL,
+    cantidad INT NOT NULL,
+    PRIMARY KEY (id_jugador, id_producto),
+    FOREIGN KEY (id_jugador) REFERENCES jugadores(id_jugador) ON DELETE CASCADE
+);
 
 -- =========================
 -- TABLA DE PARTIDAS

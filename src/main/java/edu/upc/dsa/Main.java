@@ -22,7 +22,9 @@ import org.apache.log4j.Logger;
 
 public class Main {
     // Base URI the Grizzly HTTP server will listen on
-    public static final String BASE_URI = "https://localhost:8080/dsaApp/";
+    //public static final String BASE_URI = "https://localhost:8080/dsaApp/";
+    public static final String BASE_URI = "http://0.0.0.0:8080/dsaApp/";
+    public static final String DB_HOST = "localhost"; 
     final static Logger logger = Logger.getLogger(Main.class);
 
     /**
@@ -67,7 +69,7 @@ public class Main {
             pm.addProduct("D2", "Pistola láser", 3.5, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3XjobCqzBmqUQJJl0_MBpm4SL_74W2Hw4vIDrIm6kpCEehYRKA_yyHbI&s=10");
             //pm.addProduct("CF1", "Cafe", 2);
             //pm.addProduct("CF2", "Tallat", 2.25);
-
+            /*
             pm.addUser("NIF1", "El Chaval", "de la Peca", "chaval.peca@gmail.com", null, 500);
             pm.addUser("NIF2", "Manolo", "Vinilo", "manolo.vinilo@gmail.com", "123", 300);
             pm.addUser("NIF3", "Paco", "Synth", "paco.synth@gmail.com", null, 60);
@@ -83,6 +85,7 @@ public class Main {
             pm.addUser("NIF13", "David", "Frikipop", "david.frikipop@gmail.com", null, 440);
             pm.addUser("NIF14", "Miguel", "Guitarra", "miguel.guitarra@gmail.com", null, 105);
             pm.addUser("NIF15", "Ferran", "Rockabilly", "ferran.rockabilly@gmail.com", null, 170);
+             */
         }
     }
 
