@@ -14,7 +14,7 @@ async function register() {
         return;
     }
 
-    if (!document.getElementById("mail").checkValidity())
+    if (!email.includes("@") || !email.includes("."))
     {
         errM.textContent = "El correo electrónico no es válido";
         return;
