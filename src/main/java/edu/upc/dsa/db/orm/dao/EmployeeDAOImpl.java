@@ -15,7 +15,12 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
         try {
             session = FactorySession.openSession();
             Jugadores player = new Jugadores(username, email, pass);
-            session.save(player);
+            playerID = session.save(player);
+            if (playerID == 0)
+            {
+                throw new Exception("ID not created");
+            }
+            player.setId(playerID);
         }
         catch (Exception e) {
             // LOG
@@ -28,12 +33,12 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
     }
 
 
-    public Jugadores getPlayer(int employeeID) {
+    public Jugadores getPlayer(int playerID) {
         Session session = null;
         Jugadores player = null;
         try {
             session = FactorySession.openSession();
-            player = (Jugadores) session.get(Jugadores.class, employeeID);
+            player = (Jugadores) session.get(Jugadores.class, playerID);
         }
         catch (Exception e) {
             // LOG
@@ -46,8 +51,8 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
     }
 
 
-    public void updatePlayer(int ID, String username, String email, String pass, int money) {
-        Jugadores player  = this.getPlayer(ID);
+    public void updatePlayer(int playerID, String username, String email, String pass, int money) {
+        Jugadores player  = this.getPlayer(playerID);
         player.setUsername(username);
         player.setEmail(email);
         player.setPassword(pass);
@@ -67,8 +72,8 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
     }
 
 
-    public void deletePlayer(int ID) {
-        Jugadores player = this.getPlayer(ID);
+    public void deletePlayer(int playerID) {
+        Jugadores player = this.getPlayer(playerID);
         Session session = null;
         try {
             session = FactorySession.openSession();
@@ -112,5 +117,10 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
 
         }
 */
-
+    public static void main(String[] args) {
+        EmployeeDAOImpl impl = new EmployeeDAOImpl();
+        impl.addPlayer("Mondongo", "mondongo@gmail.com", "1234");
+    }
 }
+
+

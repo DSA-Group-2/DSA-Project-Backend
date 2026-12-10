@@ -34,9 +34,9 @@ public class ObjectHelper {
 
     }
 
-    public static Object getter(Object object, String property) {
-        // Method // invoke
-
-        return null;
+    public static Object getter(Object object, String property) throws NoSuchFieldException, IllegalAccessException {
+        Field field = object.getClass().getDeclaredField(property);
+        field.setAccessible(true);
+        return field.get(object);
     }
 }

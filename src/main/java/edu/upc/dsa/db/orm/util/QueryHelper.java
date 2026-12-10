@@ -8,19 +8,37 @@ public class QueryHelper {
 
     public static String createQueryINSERT(Object entity) {
 
-        StringBuffer sb = new StringBuffer("INSERT INTO ");
+        StringBuilder sb = new StringBuilder("INSERT INTO ");
         sb.append(entity.getClass().getSimpleName().toLowerCase()).append(" ");
         sb.append("(");
 
         String [] fields = edu.upc.dsa.db.orm.util.ObjectHelper.getFields(entity);
 
+        boolean first = true;
         for (String field: fields) {
-            if (!field.equals("ID")) sb.append(", ").append(field);
+
+            if (!field.equals("id"))
+            {
+                if (!first)
+                {
+                    sb.append(", ");
+                }
+                sb.append(field);
+                first = false;
+            }
         }
         sb.append(") VALUES (?");
-
+        first = true;
         for (String field: fields) {
-            if (!field.equals("ID"))  sb.append(", ?");
+            if (!field.equals("id"))
+            {
+                if (!first)
+                {
+                    sb.append(", ?");
+
+                }
+                first = false;
+            }
         }
         sb.append(")");
         // INSERT INTO User (lastName, firstName, address, city) VALUES (?, ?, ?, ?)

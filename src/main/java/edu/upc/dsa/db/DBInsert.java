@@ -28,17 +28,7 @@ public class DBInsert {
         statement1.execute();
         /// NULLPOINTER ??
 
-
         connection.close();
 
-    }
-
-    public static void main(String[] args) {
-        try {
-            insert();
-        } catch (SQLException ex) {
-            System.err.println("SQLException caught: " + ex.getMessage());
-
-        }
     }
 }
