@@ -4,6 +4,7 @@ package edu.upc.dsa.services;
 import edu.upc.dsa.domain.models.Product;
 import edu.upc.dsa.domain.models.Order;
 import edu.upc.dsa.domain.models.User;
+import edu.upc.dsa.util.ProductDAO;
 
 
 import edu.upc.dsa.domain.repository.Products.ProductManager;
@@ -134,7 +135,10 @@ public class ProductService {
     public Response deleteProduct(@PathParam("id") String id) {
         Product t = this.pm.getProduct(id);
         if (t == null) return Response.status(404).build();
-        else this.pm.deleteProduct(id);
+        else {
+            try { ProductDAO.delete(id); } catch (SQLException e) { e.printStackTrace(); return Response.status(500).build(); }
+            this.pm.deleteProduct(id);
+        }
         return Response.status(201).build();
     }
 
@@ -150,6 +154,7 @@ public class ProductService {
         Product t = this.pm.updateProduct(product);
 
         if (t == null) return Response.status(404).build();
+        try { ProductDAO.update(product); } catch (SQLException e) { e.printStackTrace(); return Response.status(500).build(); }
 
         return Response.status(201).build();
     }
@@ -186,7 +191,13 @@ public class ProductService {
         {
             return Response.status(500).entity(product).build();
         }
-
+        try {
+            ProductDAO.insert(product.getId(), product.getName(), product.getPrice(), product.getImage_url());
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace(); return Response.status(500).build();
+        }
         this.pm.addProduct(product.getId(), product.getName(), product.getPrice(), product.getImage_url());
         return Response.status(201).entity(product).build();
     }

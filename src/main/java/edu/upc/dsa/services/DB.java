@@ -20,9 +20,8 @@ public class DB {
         try {
             connection = DBUtils.getConnection();
 
-
             Statement statement1  = connection.createStatement();
-            statement1.execute("INSERT INTO User (ID, lastName, firstName, address, city) VALUES (0,'88888', 'thMceF\'irstName', 'theAddress', 'theCity')");
+            statement1.execute("INSERT INTO jugadores (id_jugador, " + "username, email, password, dinero) VALUES ('AS2','popopom', 'pedito@gmail.com', 'contr123', '1234')");
             //connection.close();
 
         }
