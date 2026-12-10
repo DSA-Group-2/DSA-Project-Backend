@@ -14,6 +14,12 @@ async function register() {
         return;
     }
 
+    if (!document.getElementById("mail").checkValidity())
+    {
+        errM.textContent = "El correo electrónico no es válido";
+        return;
+    }
+
     try
     {
         const response = await fetch(API_URL + REGISTER_PATH, {

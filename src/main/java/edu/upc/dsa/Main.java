@@ -27,7 +27,7 @@ import org.apache.log4j.Logger;
 public class Main {
     // Base URI the Grizzly HTTP server will listen on
     //public static final String BASE_URI = "https://localhost:8080/dsaApp/";
-    public static final String BASE_URI = "http://0.0.0.0:8080/dsaApp/";
+    public static final String BASE_URI = "http://192.168.10.133:8080/dsaApp/";
     public static final String DB_HOST = "localhost"; 
     final static Logger logger = Logger.getLogger(Main.class);
 
