@@ -48,6 +48,13 @@ public class UserDAO {
 
     public static void guardarCompra(String username, double dinero, HashMap<String, Integer> items) throws SQLException {
         try (Connection c = DBUtils.getConnection()) {
+            try (PreparedStatement s = c.prepareStatement("UPDATE productos SET ventas = ventas + ? WHERE id_producto = ?")) {
+                for (java.util.Map.Entry<String, Integer> e : items.entrySet()) {
+                    s.setInt(1, e.getValue());   // unidades compradas
+                    s.setString(2, e.getKey());  // producto
+                    s.executeUpdate();
+                }
+            }
             c.setAutoCommit(false);
             try {
                 try (PreparedStatement s = c.prepareStatement("UPDATE jugadores SET dinero = ? WHERE username = ?")) {

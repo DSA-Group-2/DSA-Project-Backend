@@ -66,7 +66,6 @@ public class Main {
         ProductManager pm = ProductManagerImpl.getInstance();
         try {
             if (ProductDAO.contar() == 0) {
-
                 ProductDAO.insert("C1", "Espada", 2, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBPOUe7I-v5GXcX5CAtebKhDT_MfWhIybJV-9v6_6V0g&s=10");
                 ProductDAO.insert("C2", "Cargador de pistola", 2.5, "https://en.specshop.pl/hpeciai/1076c6e2f5a26d10565d17d875660c63/eng_pm_Glock-Pistol-Magazine-for-Glock-9x19-mm-Luger-Parabellum-31-2-rounds-4450-41776_2.jpg");
                 ProductDAO.insert("B1", "Botiquin", 3, "https://static.wikia.nocookie.net/fortnite/images/b/b1/Medkit_-_Item_-_Fortnite.png/revision/latest/thumbnail/width/360/height/360?cb=20180917023707");
@@ -74,8 +73,10 @@ public class Main {
                 ProductDAO.insert("D1", "Mejora de linterna", 3, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdb9C4yPYRkoytdaqhCf2Mydt3Lm_-Nhe0lBgdzoKhhQ&s=10");
                 ProductDAO.insert("D2", "Pistola láser", 3.5, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3XjobCqzBmqUQJJl0_MBpm4SL_74W2Hw4vIDrIm6kpCEehYRKA_yyHbI&s=10");
             }
-            for (Product p : ProductDAO.todos())
+            for (Product p : ProductDAO.todos()) {
                 pm.addProduct(p.getId(), p.getName(), p.getPrice(), p.getImage_url());
+                pm.getProduct(p.getId()).setSales(p.getSales());
+            }
         } catch (SQLException e) {
             e.printStackTrace();
 

@@ -31,6 +31,7 @@ CREATE TABLE productos (
     id_producto VARCHAR(20) PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     precio DECIMAL(8,2) NOT NULL,
+    ventas INT NOT NULL DEFAULT 0,
     imagen VARCHAR(600)
 );
 
