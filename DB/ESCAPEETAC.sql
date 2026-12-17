@@ -66,6 +66,16 @@ CREATE TABLE partida_jugadores (
 );
 
 -- =========================
+-- FORO
+-- =========================
+CREATE TABLE IF NOT EXISTS mensajes_foro (
+    id_mensaje INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50)  NOT NULL,
+    texto VARCHAR(500) NOT NULL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================
 -- DATOS DE PRUEBA
 -- =========================
 
