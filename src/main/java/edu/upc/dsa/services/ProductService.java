@@ -7,8 +7,8 @@ import edu.upc.dsa.domain.models.User;
 import edu.upc.dsa.util.ProductDAO;
 
 
-import edu.upc.dsa.domain.repository.Products.ProductManager;
-import edu.upc.dsa.domain.repository.Products.ProductManagerImpl;
+import edu.upc.dsa.domain.repository.ProductManager;
+import edu.upc.dsa.domain.repository.ProductManagerImpl;
 
 
 import edu.upc.dsa.exceptions.EmptyQueueException;

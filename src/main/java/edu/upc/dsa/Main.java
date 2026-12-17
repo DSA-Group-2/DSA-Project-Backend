@@ -1,11 +1,10 @@
 package edu.upc.dsa;
 
 import edu.upc.dsa.domain.models.Product;
-import edu.upc.dsa.domain.repository.Products.ProductManager;
-import edu.upc.dsa.domain.repository.Products.ProductManagerImpl;
+import edu.upc.dsa.domain.repository.ProductManager;
+import edu.upc.dsa.domain.repository.ProductManagerImpl;
 import edu.upc.dsa.util.ProductDAO;
 import io.swagger.jaxrs.config.BeanConfig;
-import io.swagger.jersey.listing.ApiListingResourceJSON;
 import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.grizzly.http.server.StaticHttpHandler;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
@@ -26,8 +25,8 @@ import org.apache.log4j.Logger;
 
 public class Main {
     // Base URI the Grizzly HTTP server will listen on
-    //public static final String BASE_URI = "https://localhost:8080/dsaApp/";
-    public static final String BASE_URI = "http://192.168.10.133:8080/dsaApp/";
+    public static final String BASE_URI = "https://localhost:8080/dsaApp/";
+    //public static final String BASE_URI = "http://192.168.10.133:8080/dsaApp/";
     public static final String DB_HOST = "localhost"; 
     final static Logger logger = Logger.getLogger(Main.class);
 

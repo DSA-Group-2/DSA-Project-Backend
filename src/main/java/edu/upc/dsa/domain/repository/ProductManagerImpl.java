@@ -1,9 +1,8 @@
-package edu.upc.dsa.domain.repository.Products;
+package edu.upc.dsa.domain.repository;
 import edu.upc.dsa.domain.models.Order;
 import edu.upc.dsa.domain.models.Product;
 import edu.upc.dsa.domain.models.User;
 
-import edu.upc.dsa.domain.models.*;
 import edu.upc.dsa.exceptions.EmptyQueueException;
 import edu.upc.dsa.exceptions.UserNotFoundException;
 import org.apache.log4j.Logger;
