@@ -12,7 +12,8 @@ import java.util.List;
 
 public interface ProductManager {
 
-    void addUser(String username, String email, String password, double dinero);    void addProduct(String id, String name, double price, String image_url);
+    void addUser(String username, String email, String password, double dinero);
+    void addProduct(String id, String name, double price, String image_url);
     void addOrder(Order order);
     boolean checkLogin(String name, String password);
 
