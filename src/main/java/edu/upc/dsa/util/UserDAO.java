@@ -33,7 +33,7 @@ public class UserDAO {
 
     public static HashMap<String, Integer> inventario(String username) throws SQLException {
         String sql = "SELECT i.id_producto, i.cantidad FROM inventario i "
-                + "JOIN jugadores j ON j.id_jugador = i.id_jugador WHERE j.username = ?";
+                + "JOIN jugadores j ON j.id = i.id_jugador WHERE j.username = ?";
         HashMap<String, Integer> res = new HashMap<>();
 
         try (Connection c = DBUtils.getConnection();
@@ -63,7 +63,7 @@ public class UserDAO {
                     s.executeUpdate();
                 }
                 String sql = "INSERT INTO inventario (id_jugador, id_producto, cantidad) "
-                        + "SELECT id_jugador, ?, ? FROM jugadores WHERE username = ? "
+                        + "SELECT id, ?, ? FROM jugadores WHERE username = ? "
                         + "ON DUPLICATE KEY UPDATE cantidad = cantidad + VALUES(cantidad)";
                 try (PreparedStatement s = c.prepareStatement(sql)) {
                     for (java.util.Map.Entry<String, Integer> e : items.entrySet()) {
