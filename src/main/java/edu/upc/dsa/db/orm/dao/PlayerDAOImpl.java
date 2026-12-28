@@ -6,7 +6,7 @@ import edu.upc.dsa.db.orm.model.*;
 
 import java.util.List;
 
-public class EmployeeDAOImpl implements IEmployeeDAO {
+public class PlayerDAOImpl implements IPlayerDAO {
 
     int userId;
 

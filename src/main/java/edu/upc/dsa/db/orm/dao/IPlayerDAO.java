@@ -5,7 +5,7 @@ import edu.upc.dsa.db.orm.model.Jugadores;
 
 import java.util.List;
 
-public interface IEmployeeDAO {
+public interface IPlayerDAO {
 
     int addPlayer(String username, String email, String pass);
     Jugadores getPlayer(int playerID);
