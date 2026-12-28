@@ -7,9 +7,9 @@ import java.util.List;
 
 public interface IEmployeeDAO {
 
-    public int addPlayer(String username, String email, String pass);
-    public Jugadores getPlayer(int playerID);
-    public void updatePlayer(int playerID, String username, String email, String pass, int money);
-    public void deletePlayer(int playerID);
-    public List<Jugadores> getEmployees();
+    int addPlayer(String username, String email, String pass);
+    Jugadores getPlayer(int playerID);
+    void updatePlayer(int playerID, String username, String email, String pass, int money);
+    void deletePlayer(int playerID);
+    List<Jugadores> getPlayers();
 }

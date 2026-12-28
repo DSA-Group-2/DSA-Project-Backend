@@ -26,9 +26,7 @@ public class DBUtils {
         return DB_USER;
     }
 
-    public static String getDbPasswd() {
-        return DB_PASS;
-    }
+    public static String getDbPasswd() { return DB_PASS; }
 
     public static  String getDbPort() {
         return DB_PORT;

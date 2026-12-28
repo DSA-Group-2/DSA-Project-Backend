@@ -1,16 +1,15 @@
 package edu.upc.dsa.db.orm;
 
-import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 
-public interface Session<E> {
+public interface Session {
     int save(Object entity);                                           // Crud
     void close();
-    Object get(Class theClass, Object ID);                                 // cRud
+    Object get(Class theClass, int id);                                 // cRud
     void update(Object object);                                         // crUd
     void delete(Object object);                                         // cruD
-    List<Object> findAll(Class theClass);                               // cR
-    List<Object> findAll(Class theClass, HashMap params);
-    List<Object> query(String query, Class theClass, HashMap params);
+    <T> List<T> findAll(Class<T> theClass);                               // cR
+    <T> List<T> findAll(Class<T> theClass, HashMap params);
+    <T> List<T> query(String query, Class theClass, HashMap params);
 }

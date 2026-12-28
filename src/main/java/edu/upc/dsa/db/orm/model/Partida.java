@@ -1,20 +1,19 @@
 package edu.upc.dsa.db.orm.model;
 
 public class Partida {
-    private int ID;
+    private int id;
     private String name;
 
-    public int getID() {
-        return ID;
+    public int getId() {
+        return id;
     }
 
-    public void setID(int ID) {
-        this.ID = ID;
+    public void setId(int id) {
+        this.id = id;
     }
     public String getName() {
         return name;
     }
-
     public void setName(String name) {
         this.name = name;
     }

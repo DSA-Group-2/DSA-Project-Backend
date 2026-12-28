@@ -8,6 +8,10 @@ import java.util.List;
 
 public class EmployeeDAOImpl implements IEmployeeDAO {
 
+    int userId;
+
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
 
     public int addPlayer(String username, String email, String pass) {
         Session session = null;
@@ -18,7 +22,7 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
             playerID = session.save(player);
             if (playerID == 0)
             {
-                throw new Exception("ID not created");
+                throw new RuntimeException("ID not created");
             }
             player.setId(playerID);
         }
@@ -89,7 +93,7 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
     }
 
 
-    public List<Jugadores> getEmployees() {
+    public List<Jugadores> getPlayers() {
         Session session = null;
         List<Jugadores> playerList = null;
         try {
@@ -103,23 +107,6 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
             session.close();
         }
         return playerList;
-    }
-
-    /*
-
-    public void customQuery(xxxx) {
-        Session session = null;
-        List<Employee> employeeList=null;
-        try {
-            session = FactorySession.openSession();
-            Connection c = session.getConnection();
-            c.createStatement("SELECT * ")
-
-        }
-*/
-    public static void main(String[] args) {
-        EmployeeDAOImpl impl = new EmployeeDAOImpl();
-        impl.addPlayer("Mondongo", "mondongo@gmail.com", "1234");
     }
 }
 

@@ -7,6 +7,9 @@ public class Jugadores {
     private String password;
     private double dinero;
 
+    public Jugadores() {
+    }
+
     public Jugadores(String username, String email, String pass) {
         this.id = 0;
         this.username = username;
