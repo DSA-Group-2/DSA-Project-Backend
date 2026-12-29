@@ -271,5 +271,29 @@ public class UserService {
         return u;
     }
 
+    @POST
+    @ApiOperation(value = "insert item", notes = "Añade un objeto en el inventario del usuario")
+    @ApiResponses(value = {
+            @ApiResponse(code = 201, message = "Successful", response = Order.class),
+            @ApiResponse(code = 500, message = "Error")
+    })
+    @Path("/{username}/item/{idProducto}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response addProduct(@PathParam("username") String username, @PathParam("idProducto") String idProducto)
+    {
+        User u = this.pm.getUser(username);
+        try
+        {
+            UserDAO.addItem(username, idProducto);
+        }
+        catch(SQLException e)
+        {
+            return Response.status(500).build();
+        }
+        u.addProductoInventario(idProducto, 1);
+        return Response.status(201).build();
+
+    }
+
 
 }

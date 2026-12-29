@@ -92,4 +92,25 @@ public class UserDAO {
         }
         return res;
     }
+
+    // necesaria para insertar y solo insertar un producto, literal un trozo del codigo de guardar compra
+    public static void addItem(String username, String item) throws SQLException {
+        try (Connection c = DBUtils.getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                String sql = "INSERT INTO inventario (id_jugador, id_producto, cantidad) "
+                        + "SELECT id, ?, 1 FROM jugadores WHERE username = ? "
+                        + "ON DUPLICATE KEY UPDATE cantidad = cantidad + VALUES(cantidad)";
+                try (PreparedStatement s = c.prepareStatement(sql)) {
+                        s.setString(1, item);
+                        s.setString(2, username);
+                        s.executeUpdate();
+                }
+                c.commit();
+            } catch (SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        }
+    }
 }
