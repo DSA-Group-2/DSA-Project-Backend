@@ -272,27 +272,29 @@ public class UserService {
     }
 
     @POST
-    @ApiOperation(value = "insert item", notes = "Añade un objeto en el inventario del usuario")
+    @ApiOperation(value = "insert or remove item", notes = "Añade o quita un objeto en el inventario del usuario")
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Successful", response = Order.class),
             @ApiResponse(code = 500, message = "Error")
     })
-    @Path("/{username}/item/{idProducto}")
+    @Path("/{username}/item/{idProducto}/{accion}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response addProduct(@PathParam("username") String username, @PathParam("idProducto") String idProducto)
+    public Response addRemoveProduct(@PathParam("username") String username, @PathParam("idProducto") String idProducto,
+                                     @PathParam("accion") String accion)
     {
+        int cantidad = 1;
+        if (accion.equals("quitar")) cantidad = -1;
         User u = this.pm.getUser(username);
         try
         {
-            UserDAO.addItem(username, idProducto);
+            UserDAO.addRemoveItem(username, idProducto, cantidad);
         }
         catch(SQLException e)
         {
             return Response.status(500).build();
         }
-        u.addProductoInventario(idProducto, 1);
+        u.addProductoInventario(idProducto, cantidad);
         return Response.status(201).build();
-
     }
 
 
