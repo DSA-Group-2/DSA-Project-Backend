@@ -1,6 +1,6 @@
 package edu.upc.dsa.services;
 
-import edu.upc.dsa.util.DBUtils;
+import edu.upc.dsa.db.DBUtils;
 
 import java.sql.*;
 

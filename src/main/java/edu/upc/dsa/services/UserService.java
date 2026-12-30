@@ -150,10 +150,14 @@ public class UserService {
     })
     @Path("/{nif}")
     public Response deleteUser(@PathParam("nif") String nif) {
-        User t = this.pm.getUser(nif);
-        if (t == null) return Response.status(404).build();
-        else this.pm.deleteUser(nif);
-        return Response.status(201).build();
+        try {
+            if (!UserDAO.delete(nif)) return Response.status(404).build();
+            this.pm.deleteUser(nif);
+            return Response.status(201).build();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
+        }
     }
 
     @PUT
@@ -164,12 +168,15 @@ public class UserService {
     })
     @Path("/")
     public Response updateUser(User user) {
-
-        User t = this.pm.updateUser(user);
-
-        if (t == null) return Response.status(404).build();
-
-        return Response.status(201).build();
+        if (user == null || user.getUsername() == null) return Response.status(400).build();
+        try {
+            if (!UserDAO.update(user)) return Response.status(404).build();
+            this.pm.updateUser(user);
+            return Response.status(201).build();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return Response.status(500).build();
+        }
     }
 
     @POST

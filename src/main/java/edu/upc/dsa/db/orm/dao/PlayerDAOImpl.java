@@ -15,48 +15,41 @@ public class PlayerDAOImpl implements IPlayerDAO {
 
     public int addPlayer(String username, String email, String pass) {
         Session session = null;
-        int playerID = 0;
         try {
             session = FactorySession.openSession();
             Jugadores player = new Jugadores(username, email, pass);
-            playerID = session.save(player);
+            int playerID = session.save(player);
             if (playerID == 0)
             {
                 throw new RuntimeException("ID not created");
             }
             player.setId(playerID);
-        }
-        catch (Exception e) {
-            // LOG
+            return playerID;
         }
         finally {
-            session.close();
+            if (session != null) session.close();
         }
-
-        return playerID;
     }
 
 
     public Jugadores getPlayer(int playerID) {
         Session session = null;
-        Jugadores player = null;
         try {
             session = FactorySession.openSession();
-            player = (Jugadores) session.get(Jugadores.class, playerID);
-        }
-        catch (Exception e) {
-            // LOG
+            for (Jugadores player : session.findAll(Jugadores.class)) {
+                if (player.getId() == playerID) return player;
+            }
+            return null;
         }
         finally {
-            session.close();
+            if (session != null) session.close();
         }
-
-        return player;
     }
 
 
-    public void updatePlayer(int playerID, String username, String email, String pass, int money) {
-        Jugadores player  = this.getPlayer(playerID);
+    public void updatePlayer(int playerID, String username, String email, String pass, double money) {
+        Jugadores player = this.getPlayer(playerID);
+        if (player == null) throw new IllegalArgumentException("Player not found: " + playerID);
         player.setUsername(username);
         player.setEmail(email);
         player.setPassword(pass);
@@ -67,27 +60,22 @@ public class PlayerDAOImpl implements IPlayerDAO {
             session = FactorySession.openSession();
             session.update(player);
         }
-        catch (Exception e) {
-            // LOG
-        }
         finally {
-            session.close();
+            if (session != null) session.close();
         }
     }
 
 
     public void deletePlayer(int playerID) {
         Jugadores player = this.getPlayer(playerID);
+        if (player == null) return;
         Session session = null;
         try {
             session = FactorySession.openSession();
             session.delete(player);
         }
-        catch (Exception e) {
-            // LOG
-        }
         finally {
-            session.close();
+            if (session != null) session.close();
         }
 
     }
@@ -100,11 +88,8 @@ public class PlayerDAOImpl implements IPlayerDAO {
             session = FactorySession.openSession();
             playerList = session.findAll(Jugadores.class);
         }
-        catch (Exception e) {
-            // LOG
-        }
         finally {
-            session.close();
+            if (session != null) session.close();
         }
         return playerList;
     }

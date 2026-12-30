@@ -1,57 +1,92 @@
 package edu.upc.dsa.util;
 
+import edu.upc.dsa.db.orm.FactorySession;
+import edu.upc.dsa.db.orm.Session;
+import edu.upc.dsa.db.orm.model.Productos;
 import edu.upc.dsa.domain.models.Product;
-import java.sql.*;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class ProductDAO {
 
     public static int contar() throws SQLException {
-        try (Connection c = DBUtils.getConnection();
-             PreparedStatement s = c.prepareStatement("SELECT COUNT(*) FROM productos");
-             ResultSet r = s.executeQuery()) {
-            r.next();
-            return r.getInt(1);
+        Session session = null;
+        try {
+            session = FactorySession.openSession();
+            return session.findAll(Productos.class).size();
+        } catch (RuntimeException e) {
+            throw new SQLException("Could not count products", e);
+        } finally {
+            if (session != null) session.close();
         }
     }
 
     public static List<Product> todos() throws SQLException {
-        List<Product> res = new ArrayList<>();
-        try (Connection c = DBUtils.getConnection();
-             PreparedStatement s = c.prepareStatement("SELECT id_producto, nombre, precio, imagen, ventas FROM productos");
-             ResultSet r = s.executeQuery()) {
-            while (r.next()) {
-                Product p = new Product(r.getString(1), r.getString(2), r.getDouble(3), r.getString(4));
-                p.setSales(r.getInt(5));
-                res.add(p);
+        Session session = null;
+        try {
+            session = FactorySession.openSession();
+            List<Product> products = new ArrayList<>();
+            for (Productos row : session.findAll(Productos.class)) {
+                Product product = new Product(row.getId_producto(), row.getNombre(), row.getPrecio(), row.getImagen());
+                product.setSales(row.getVentas());
+                products.add(product);
             }
+            return products;
+        } catch (RuntimeException e) {
+            throw new SQLException("Could not list products", e);
+        } finally {
+            if (session != null) session.close();
         }
-        return res;
     }
 
     public static void insert(String id, String nombre, double precio, String imagen) throws SQLException {
-        try (Connection c = DBUtils.getConnection();
-             PreparedStatement s = c.prepareStatement("INSERT INTO productos (id_producto, nombre, precio, imagen) VALUES (?, ?, ?, ?)")) {
-            s.setString(1, id); s.setString(2, nombre); s.setDouble(3, precio); s.setString(4, imagen);
-            s.executeUpdate();
+        Session session = null;
+        try {
+            session = FactorySession.openSession();
+            session.save(new Productos(id, nombre, precio, imagen, 0));
+        } catch (RuntimeException e) {
+            throw new SQLException("Could not insert product", e);
+        } finally {
+            if (session != null) session.close();
         }
     }
 
-    public static void update(Product p) throws SQLException {
-        try (Connection c = DBUtils.getConnection();
-             PreparedStatement s = c.prepareStatement("UPDATE productos SET nombre = ?, precio = ?, imagen = ? WHERE id_producto = ?")) {
-            s.setString(1, p.getName()); s.setDouble(2, p.getPrice());
-            s.setString(3, p.getImage_url()); s.setString(4, p.getId());
-            s.executeUpdate();
+    public static void update(Product product) throws SQLException {
+        Session session = null;
+        try {
+            session = FactorySession.openSession();
+            HashMap<String, Object> params = new HashMap<>();
+            params.put("id_producto", product.getId());
+            List<Productos> matches = session.findAll(Productos.class, params);
+            if (matches.isEmpty()) return;
+            Productos row = matches.get(0);
+            row.setNombre(product.getName());
+            row.setPrecio(product.getPrice());
+            row.setImagen(product.getImage_url());
+            row.setVentas(product.getSales());
+            session.update(row);
+        } catch (RuntimeException e) {
+            throw new SQLException("Could not update product", e);
+        } finally {
+            if (session != null) session.close();
         }
     }
 
     public static void delete(String id) throws SQLException {
-        try (Connection c = DBUtils.getConnection();
-             PreparedStatement s = c.prepareStatement("DELETE FROM productos WHERE id_producto = ?")) {
-            s.setString(1, id);
-            s.executeUpdate();
+        Session session = null;
+        try {
+            session = FactorySession.openSession();
+            HashMap<String, Object> params = new HashMap<>();
+            params.put("id_producto", id);
+            List<Productos> matches = session.findAll(Productos.class, params);
+            if (!matches.isEmpty()) session.delete(matches.get(0));
+        } catch (RuntimeException e) {
+            throw new SQLException("Could not delete product", e);
+        } finally {
+            if (session != null) session.close();
         }
     }
 }

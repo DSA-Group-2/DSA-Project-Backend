@@ -1,7 +1,7 @@
 package edu.upc.dsa.db.orm.model;
 
 public class Jugadores {
-    private int id;
+    private int ID;
     private String username;
     private String email;
     private String password;
@@ -11,7 +11,7 @@ public class Jugadores {
     }
 
     public Jugadores(String username, String email, String pass) {
-        this.id = 0;
+        this.ID = 0;
         this.username = username;
         this.email = email;
         this.password = pass;
@@ -19,7 +19,7 @@ public class Jugadores {
     }
 
     public void setId(int id) {
-        this.id = id;
+        this.ID = id;
     }
 
     public void setUsername(String username) {
@@ -34,12 +34,12 @@ public class Jugadores {
         this.password = password;
     }
 
-    public void setDinero(int dinero) {
+    public void setDinero(double dinero) {
         this.dinero = dinero;
     }
 
     public int getId() {
-        return id;
+        return ID;
     }
 
     public String getUsername() {

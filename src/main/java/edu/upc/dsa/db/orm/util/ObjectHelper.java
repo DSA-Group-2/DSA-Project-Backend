@@ -26,6 +26,10 @@ public class ObjectHelper {
 
     public static void setter(Object object, String property, Object value) {
         try {
+            if (object.getClass().getSimpleName().equalsIgnoreCase("Jugadores")
+                    && property.equalsIgnoreCase("id")) {
+                property = "ID";
+            }
             Field field;
             try {
                 field = object.getClass().getDeclaredField(property);

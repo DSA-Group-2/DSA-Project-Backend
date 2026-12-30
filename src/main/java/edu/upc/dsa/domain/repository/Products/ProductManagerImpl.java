@@ -252,20 +252,20 @@ public class ProductManagerImpl implements ProductManager {
 
     @Override
     public void deleteUser(String nif) {
-
-        User t = this.getUser(nif);
-        if (t==null) {
-            logger.warn("not found " + t);
-        }
-        else logger.info(t+" deleted ");
-
-        this.productList.remove(t);
+        User removed = this.users.remove(nif);
+        if (removed == null) logger.warn("not found " + nif);
+        else logger.info(removed + " deleted ");
 
     }
 
     @Override
     public User updateUser(User user) {
-        return null;
+        if (user == null || user.getUsername() == null) return null;
+        User current = this.users.get(user.getUsername());
+        if (current == null) return null;
+        current.setEmail(user.getEmail());
+        current.setDinero(user.getDinero());
+        return current;
     }
 
     @Override

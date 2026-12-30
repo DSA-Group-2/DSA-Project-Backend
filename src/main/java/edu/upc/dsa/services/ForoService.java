@@ -14,7 +14,7 @@ import edu.upc.dsa.domain.repository.Products.ProductManagerImpl;
 
 import edu.upc.dsa.exceptions.EmptyQueueException;
 import edu.upc.dsa.exceptions.UserNotFoundException;
-import edu.upc.dsa.util.DBUtils;
+import edu.upc.dsa.db.DBUtils;
 import edu.upc.dsa.util.RandomUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

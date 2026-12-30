@@ -33,14 +33,14 @@ public class SessionImpl implements Session {
             int i = 1;
 
             for (String field : ObjectHelper.getFields(entity)) {
-                if (!field.equals("id"))
+                if (!QueryHelper.isGeneratedId(entity.getClass(), field))
                 {
                     pstm.setObject(i++, ObjectHelper.getter(entity, field));
 
                 }
             }
 
-            pstm.executeQuery();
+            pstm.executeUpdate();
 
             ResultSet res = pstm.getGeneratedKeys();
 
@@ -58,13 +58,18 @@ public class SessionImpl implements Session {
     }
 
     public void close() {
+        try {
+            if (conn != null && !conn.isClosed()) conn.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 
     public Object get(Class theClass, int id) {
         try
         {
-            String sql = QueryHelper.createQuerySELECT(theClass);
+            String sql = adaptPlayerIdColumn(QueryHelper.createQuerySELECT(theClass), theClass);
 
             Object o = theClass.newInstance();
 
@@ -101,17 +106,28 @@ public class SessionImpl implements Session {
         }
 
         try {
-            String sql = QueryHelper.createQueryUPDATE(object);
+            String sql = adaptPlayerIdColumn(QueryHelper.createQueryUPDATE(object), object.getClass());
             PreparedStatement pstm = conn.prepareStatement(sql);
+            if (object.getClass().getSimpleName().equalsIgnoreCase("Inventario")) {
+                edu.upc.dsa.db.orm.model.Inventario row = (edu.upc.dsa.db.orm.model.Inventario) object;
+                pstm.setInt(1, row.getCantidad());
+                pstm.setInt(2, row.getId_jugador());
+                pstm.setString(3, row.getId_producto());
+                pstm.executeUpdate();
+                return;
+            }
             int i = 1;
             for (String field : ObjectHelper.getFields(object)) {
-                if (!field.equals("id")) {
+                if (!QueryHelper.isPrimaryKey(object.getClass(), field)) {
                     pstm.setObject(i++, ObjectHelper.getter(object, field));
                 }
             }
-            pstm.setObject(i, ObjectHelper.getter(object, "id"));
+            String idGetter = object.getClass().getSimpleName().equalsIgnoreCase("Productos")
+                    ? "getId_producto" : "getId";
+            pstm.setObject(i, object.getClass().getMethod(idGetter).invoke(object));
             pstm.executeUpdate();
-        } catch (SQLException | IllegalAccessException | NoSuchFieldException e) {
+        } catch (SQLException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException |
+                 InvocationTargetException e) {
             throw new RuntimeException(e);
         }
     }
@@ -122,10 +138,19 @@ public class SessionImpl implements Session {
         }
 
         try {
-            String sql = QueryHelper.createQueryDELETE(object);
+            String sql = adaptPlayerIdColumn(QueryHelper.createQueryDELETE(object), object.getClass());
 
             PreparedStatement ptsm = conn.prepareStatement(sql);
-            ptsm.setInt(1, (int) object.getClass().getMethod("getId").invoke(object));
+            if (object.getClass().getSimpleName().equalsIgnoreCase("Inventario")) {
+                edu.upc.dsa.db.orm.model.Inventario row = (edu.upc.dsa.db.orm.model.Inventario) object;
+                ptsm.setInt(1, row.getId_jugador());
+                ptsm.setString(2, row.getId_producto());
+                ptsm.executeUpdate();
+                return;
+            }
+            String idGetter = object.getClass().getSimpleName().equalsIgnoreCase("Productos")
+                    ? "getId_producto" : "getId";
+            ptsm.setObject(1, object.getClass().getMethod(idGetter).invoke(object));
 
             ptsm.executeUpdate();
         }
@@ -171,5 +196,27 @@ public class SessionImpl implements Session {
     }
     public <T>  List<T> query(String query, Class theClass, HashMap params) {
         return Collections.emptyList();
+    }
+
+    private String adaptPlayerIdColumn(String sql, Class<?> entityClass) throws SQLException {
+        if (!entityClass.getSimpleName().equalsIgnoreCase("Jugadores") || conn == null) return sql;
+        String playerIdColumn = "id_jugador";
+        boolean hasExpectedColumn = false;
+        boolean hasLegacyIdColumn = false;
+        DatabaseMetaData metadata = conn.getMetaData();
+        try (ResultSet columns = metadata.getColumns(conn.getCatalog(), null,
+                entityClass.getSimpleName().toLowerCase(), null)) {
+            while (columns.next()) {
+                String name = columns.getString("COLUMN_NAME");
+                if (name.equalsIgnoreCase("id_jugador")) hasExpectedColumn = true;
+                if (name.equalsIgnoreCase("id")) {
+                    playerIdColumn = name;
+                    hasLegacyIdColumn = true;
+                }
+            }
+        }
+        if (!hasExpectedColumn && !hasLegacyIdColumn) return sql;
+        if (hasExpectedColumn) playerIdColumn = "id_jugador";
+        return sql.replaceAll("(?i)\\bid_jugador\\b", playerIdColumn);
     }
 }
