@@ -4,6 +4,7 @@ import edu.upc.dsa.domain.models.Product;
 import edu.upc.dsa.domain.repository.Products.ProductManager;
 import edu.upc.dsa.domain.repository.Products.ProductManagerImpl;
 import edu.upc.dsa.util.ProductDAO;
+import io.github.cdimascio.dotenv.Dotenv;
 import io.swagger.jaxrs.config.BeanConfig;
 import io.swagger.jersey.listing.ApiListingResourceJSON;
 import org.glassfish.grizzly.http.server.HttpServer;
@@ -25,14 +26,11 @@ import org.apache.log4j.Logger;
 
 
 public class Main {
-    // Base URI the Grizzly HTTP server will listen on
-    //LOCAL HOST
-    public static final String BASE_URI = "http://localhost:8080/dsaApp/";
 
-    //MÁQUINA VIRTUAL
-    //public static final String BASE_URI = "http://192.168.10.133:8080/dsaApp/";
-    public static final String DB_HOST = "localhost"; 
-    final static Logger logger = Logger.getLogger(Main.class);
+    private static final Dotenv env = Dotenv.configure().ignoreIfMissing().load();
+    public static final String BASE_URI = env.get("BASE_URI");
+    public static final String DB_HOST = "localhost";
+    static final Logger logger = Logger.getLogger(Main.class);
 
     /**
      * Starts Grizzly HTTP server exposing JAX-RS resources defined in this application.
